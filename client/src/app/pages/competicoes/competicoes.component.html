@@ -1,0 +1,10 @@
+<h2>Competições</h2>
+
+<ul>
+  @for (c of competicoes(); track c.id) {
+    <li>
+      <a [routerLink]="['/competicoes', c.id]">{{ c.nome }}</a>
+      <small>({{ c.associacao }}, {{ c.epoca }})</small>
+    </li>
+  }
+</ul>

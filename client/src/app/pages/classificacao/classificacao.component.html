@@ -1,0 +1,46 @@
+<a routerLink="/">&larr; Competições</a>
+<h2>Classificação</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th><th>Clube</th><th>J</th><th>V</th><th>E</th><th>D</th>
+      <th>GM</th><th>GS</th><th>DG</th><th>Pts</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (l of linhas(); track l.clube_id; let i = $index) {
+      <tr>
+        <td>{{ i + 1 }}</td>
+        <td>{{ l.nome }}</td>
+        <td>{{ l.jogos }}</td><td>{{ l.vitorias }}</td>
+        <td>{{ l.empates }}</td><td>{{ l.derrotas }}</td>
+        <td>{{ l.golos_marcados }}</td><td>{{ l.golos_sofridos }}</td>
+        <td>{{ l.diferenca }}</td><td><strong>{{ l.pontos }}</strong></td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<h2>Jogos</h2>
+
+@for (g of jogosPorJornada(); track g.jornada) {
+  <h3>Jornada {{ g.jornada ?? '-' }}</h3>
+  <ul>
+    @for (j of g.jogos; track j.id) {
+      <li>
+        {{ j.data_hora | date: 'dd/MM/yyyy HH:mm' }} &ndash;
+        {{ j.casa }}
+        @if (j.estado === 'terminado') {
+          <strong>{{ j.golos_casa }} - {{ j.golos_fora }}</strong>
+        } @else {
+          <span>vs</span>
+        }
+        {{ j.fora }}
+        @if (j.estado !== 'terminado' && j.estado !== 'agendado') {
+          <em>({{ j.estado }})</em>
+        }
+      </li>
+    }
+  </ul>
+}
