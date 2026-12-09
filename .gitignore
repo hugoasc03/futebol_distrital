@@ -2,3 +2,4 @@ node_modules/
 .env
 client/dist/
 .angular/
+server/scripts/scraper/.cache/
