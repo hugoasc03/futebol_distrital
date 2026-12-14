@@ -11,3 +11,4 @@ app.use('/api/associacoes', require('./routes/associacoes'));
 app.use('/api/competicoes', require('./routes/competicoes'));
 
 app.listen(process.env.PORT || 3000, () => console.log('API a correr'));
+require('./jobs/agendador').iniciar();
