@@ -1,0 +1,34 @@
+@if (dados(); as d) {
+  <a routerLink="/">&larr; Competições</a>
+
+  <h2>{{ d.clube.nome }}</h2>
+  <p>
+    {{ d.clube.associacao }}
+    @if (d.clube.localidade) { &middot; {{ d.clube.localidade }} }
+    @if (d.clube.ano_fundacao) { &middot; Fundado em {{ d.clube.ano_fundacao }} }
+    @if (d.clube.nome_estadio) { &middot; {{ d.clube.nome_estadio }} }
+  </p>
+
+  <h3>Jogos</h3>
+  <ul>
+    @for (j of d.jogos; track j.id) {
+      <li>
+        {{ j.data_hora | date: 'dd/MM/yyyy HH:mm' }} &ndash;
+        <a [routerLink]="['/clubes', j.casa_id]">{{ j.casa }}</a>
+        @if (j.estado === 'terminado') {
+          <strong>{{ j.golos_casa }} - {{ j.golos_fora }}</strong>
+        } @else {
+          <span>vs</span>
+        }
+        <a [routerLink]="['/clubes', j.fora_id]">{{ j.fora }}</a>
+        <small>
+          <a [routerLink]="['/competicoes', j.competicao_id]">{{ j.competicao }}</a>
+          {{ j.epoca }}
+          @if (j.jornada) { &middot; J{{ j.jornada }} }
+        </small>
+      </li>
+    } @empty {
+      <li>Ainda sem jogos.</li>
+    }
+  </ul>
+}

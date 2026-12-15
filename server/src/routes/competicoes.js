@@ -3,13 +3,24 @@ const db = require('../config/db');
 
 router.get('/', async (req, res) => {
   try {
+    const { associacao, epoca } = req.query;
+    const filtros = [
+      '(c.sincronizar = TRUE OR EXISTS (SELECT 1 FROM jogo j WHERE j.competicao_id = c.id))',
+    ];
+    const valores = [];
+    if (associacao) { filtros.push('c.associacao_id = ?'); valores.push(Number(associacao)); }
+    if (epoca) { filtros.push('c.epoca_id = ?'); valores.push(Number(epoca)); }
+
     const [rows] = await db.query(
       `SELECT c.id, c.nome, c.divisao, c.serie, c.tipo,
-              a.nome AS associacao, e.designacao AS epoca
+              c.associacao_id, a.nome AS associacao,
+              c.epoca_id, e.designacao AS epoca
        FROM competicao c
        JOIN associacao a ON a.id = c.associacao_id
        JOIN epoca e ON e.id = c.epoca_id
-       ORDER BY e.designacao DESC, a.nome, c.divisao`
+       WHERE ${filtros.join(' AND ')}
+       ORDER BY e.designacao DESC, a.nome, c.tipo, c.divisao, c.nome`,
+      valores
     );
     res.json(rows);
   } catch (err) {
@@ -59,8 +70,9 @@ router.get('/:id/jogos', async (req, res) => {
     const id = Number(req.params.id);
     const [rows] = await db.query(
       `SELECT j.id, j.jornada, j.data_hora, j.estado, j.golos_casa, j.golos_fora,
-              COALESCE(j.estadio, cc.nome_estadio) AS estadio,
-              cc.nome AS casa, cf.nome AS fora
+        COALESCE(j.estadio, cc.nome_estadio) AS estadio,
+        cc.id AS casa_id, cc.nome AS casa,
+        cf.id AS fora_id, cf.nome AS fora
        FROM jogo j
        JOIN inscricao ic ON ic.id = j.equipa_casa_id
        JOIN clube cc ON cc.id = ic.clube_id

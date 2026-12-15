@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface Associacao {
   id: number;
@@ -11,7 +12,7 @@ export interface Associacao {
 @Injectable({ providedIn: 'root' })
 export class AssociacoesService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/associacoes';
+  private apiUrl = `${environment.apiUrl}/associacoes`;
 
   listar(): Observable<Associacao[]> {
     return this.http.get<Associacao[]>(this.apiUrl);

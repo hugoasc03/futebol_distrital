@@ -1,0 +1,15 @@
+<h2>Resultados para "{{ termo() }}"</h2>
+
+<ul>
+  @for (c of resultados(); track c.id) {
+    <li>
+      <a [routerLink]="['/clubes', c.id]">{{ c.nome }}</a>
+      <small>
+        @if (c.localidade) { {{ c.localidade }} &middot; }
+        {{ c.associacao }}
+      </small>
+    </li>
+  } @empty {
+    <li>Sem resultados (escreve pelo menos 2 letras).</li>
+  }
+</ul>

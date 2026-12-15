@@ -12,7 +12,7 @@
     @for (l of linhas(); track l.clube_id; let i = $index) {
       <tr>
         <td>{{ i + 1 }}</td>
-        <td>{{ l.nome }}</td>
+        <td><a [routerLink]="['/clubes', l.clube_id]">{{ l.nome }}</a></td>
         <td>{{ l.jogos }}</td><td>{{ l.vitorias }}</td>
         <td>{{ l.empates }}</td><td>{{ l.derrotas }}</td>
         <td>{{ l.golos_marcados }}</td><td>{{ l.golos_sofridos }}</td>
@@ -30,13 +30,13 @@
     @for (j of g.jogos; track j.id) {
       <li>
         {{ j.data_hora | date: 'dd/MM/yyyy HH:mm' }} &ndash;
-        {{ j.casa }}
+        <a [routerLink]="['/clubes', j.casa_id]">{{ j.casa }}</a>
         @if (j.estado === 'terminado') {
           <strong>{{ j.golos_casa }} - {{ j.golos_fora }}</strong>
         } @else {
           <span>vs</span>
         }
-        {{ j.fora }}
+        <a [routerLink]="['/clubes', j.fora_id]">{{ j.fora }}</a>
         @if (j.estado !== 'terminado' && j.estado !== 'agendado') {
           <em>({{ j.estado }})</em>
         }

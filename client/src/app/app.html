@@ -1,3 +1,11 @@
-<h1>Futebol Distrital</h1>
+<header>
+  <a routerLink="/"><strong>Futebol Distrital</strong></a>
+  <input
+    #caixa
+    type="search"
+    placeholder="Pesquisar clube..."
+    (keyup.enter)="pesquisar(caixa.value)"
+  />
+</header>
 
 <router-outlet />

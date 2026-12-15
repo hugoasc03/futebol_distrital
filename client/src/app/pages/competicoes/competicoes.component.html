@@ -1,10 +1,31 @@
 <h2>Competições</h2>
 
-<ul>
-  @for (c of competicoes(); track c.id) {
-    <li>
-      <a [routerLink]="['/competicoes', c.id]">{{ c.nome }}</a>
-      <small>({{ c.associacao }}, {{ c.epoca }})</small>
-    </li>
-  }
-</ul>
+<div class="filtros">
+  <select (change)="escolherAssociacao($any($event.target).value)">
+    <option value="">Todas as associações</option>
+    @for (a of associacoes(); track a.id) {
+      <option [value]="a.id">{{ a.nome }}</option>
+    }
+  </select>
+
+  <select (change)="escolherEpoca($any($event.target).value)">
+    <option value="">Todas as épocas</option>
+    @for (e of epocas(); track e.id) {
+      <option [value]="e.id">{{ e.designacao }}</option>
+    }
+  </select>
+</div>
+
+@for (g of grupos(); track g.associacao) {
+  <h3>{{ g.associacao }}</h3>
+  <ul>
+    @for (c of g.competicoes; track c.id) {
+      <li>
+        <a [routerLink]="['/competicoes', c.id]">{{ c.nome }}</a>
+        <small>({{ c.epoca }})</small>
+      </li>
+    }
+  </ul>
+} @empty {
+  <p>Sem competições para estes filtros.</p>
+}
