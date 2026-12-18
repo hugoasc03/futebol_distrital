@@ -1,5 +1,27 @@
 {
   "dependencies": {
     "csv-parse": "^7.0.3"
-  }
+  },
+  "name": "website_distrital",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hugoasc03/futebol_distrital.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/hugoasc03/futebol_distrital/issues"
+  },
+  "homepage": "https://github.com/hugoasc03/futebol_distrital#readme"
 }
